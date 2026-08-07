@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>JSON-RPC Balance Checker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="bg-gray-900 text-gray-100 min-h-screen flex items-center justify-center">
+    <main class="w-full max-w-xl mx-auto p-6">
+      <div class="bg-gray-800/60 backdrop-blur-md border border-gray-700 rounded-2xl p-8 shadow-lg">
+        <h1 class="text-2xl font-semibold text-white mb-2">EVM Native Balance Checker</h1>
+        <p class="text-sm text-gray-300 mb-6">Fetch native token balance via JSON-RPC (no external libs).</p>
+
+        <label class="block text-xs text-gray-300 mb-2">RPC Provider URL</label>
+        <input id="rpcUrl" type="url" value="https://cloudflare-eth.com" class="w-full mb-4 px-4 py-2 rounded bg-gray-900 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+
+        <label class="block text-xs text-gray-300 mb-2">Wallet Address (0x...)</label>
+        <input id="address" type="text" placeholder="0x..." class="w-full mb-4 px-4 py-2 rounded bg-gray-900 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+
+        <div class="flex items-center gap-3">
+          <button id="checkBtn" class="inline-flex items-center px-4 py-2 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 rounded text-white font-medium transition">
+            <svg id="btnSpinner" class="hidden -ml-1 mr-2 h-4 w-4 text-white animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+            <span id="btnText">Check Balance</span>
+          </button>
+          <button id="clearBtn" class="px-3 py-2 border border-gray-700 rounded text-gray-300 hover:bg-gray-800">Clear</button>
+        </div>
+
+        <div id="message" class="mt-4 text-sm text-red-400"></div>
+
+        <div class="mt-6 p-6 bg-gray-900 border border-gray-700 rounded-lg text-center">
+          <div class="text-xs text-gray-400 mb-2">Balance</div>
+          <div id="balance" class="text-4xl font-semibold text-white">—</div>
+          <div id="balanceSub" class="text-sm text-gray-400 mt-1">ETH</div>
+        </div>
+      </div>
+      <footer class="mt-4 text-xs text-gray-500 text-center">Built with plain JSON-RPC and fetch()</footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
